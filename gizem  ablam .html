@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özel Mesaj</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+}
+
+/* SAYFALAR */
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    transition:1s;
+    padding:20px;
+}
+
+.hidden{
+    opacity:0;
+    pointer-events:none;
+}
+
+/* =========================
+   1. SAYFA (TROLL)
+========================= */
+#page1{
+    background: repeating-linear-gradient(
+        45deg,
+        #000,
+        #000 20px,
+        #1a0000 20px,
+        #1a0000 40px
+    );
+}
+
+#page1 .card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,255,255,.15);
+    width:90%;
+    max-width:400px;
+    animation: shake 0.5s infinite alternate;
+}
+
+@keyframes shake{
+    from{transform:rotate(-1deg);}
+    to{transform:rotate(1deg);}
+}
+
+#page1 h1{
+    color:#ff4d4d;
+}
+
+#page1 p{
+    color:#ddd;
+    font-size:15px;
+}
+
+#page1 button{
+    padding:12px 25px;
+    border:none;
+    border-radius:50px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#ff4d4d;
+    color:white;
+}
+
+/* =========================
+   2-3 SAYFALAR NORMAL
+========================= */
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(255,255,255,.15);
+    width:90%;
+    max-width:400px;
+}
+
+h1{
+    color:white;
+    margin-bottom:15px;
+}
+
+p{
+    color:#ddd;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    background:white;
+}
+
+/* SON MESAJ */
+.message{
+    position:absolute;
+    z-index:5;
+    text-align:center;
+    color:white;
+    font-size:clamp(26px,6vw,55px);
+    font-weight:bold;
+    width:90%;
+    text-shadow:
+    0 0 15px white,
+    0 0 25px #ff4d6d,
+    0 0 50px #ff4d6d;
+}
+
+/* KALP */
+.big-heart{
+    position:relative;
+    width:min(70vw,320px);
+    height:min(70vw,320px);
+    background:#ff1744;
+    transform:rotate(-45deg);
+    animation:pulse 1.5s infinite;
+}
+
+.big-heart::before,
+.big-heart::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff1744;
+    border-radius:50%;
+}
+
+.big-heart::before{ top:-50%; left:0; }
+.big-heart::after{ left:50%; top:0; }
+
+@keyframes pulse{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.08);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+/* UÇAN KALPLER */
+.heart{
+    position:absolute;
+    animation:fly linear forwards;
+}
+
+@keyframes fly{
+    from{transform:translateY(100vh); opacity:0;}
+    20%{opacity:1;}
+    to{transform:translateY(-150px); opacity:0;}
+}
+
+/* PARILTILAR */
+.spark{
+    position:absolute;
+    color:white;
+    animation:spark 3s linear forwards;
+}
+
+@keyframes spark{
+    from{opacity:0; transform:scale(0);}
+    50%{opacity:1;}
+    to{opacity:0; transform:scale(1.5);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 1. SAYFA -->
+<div id="page1" class="page">
+    <div class="card">
+        <h1>⚠️ Sistem Hatası</h1>
+        <p>Bu cihaz duygusal içerik algıladı...</p>
+        <p>Devam edersen kalp sistemi açılacak 😄</p>
+        <button onclick="nextPage()">Devam Et</button>
+    </div>
+</div>
+
+<!-- 2. SAYFA -->
+<div id="page2" class="page hidden">
+    <div class="card">
+        <h1>🤔 Emin misin?</h1>
+        <p>Şaka yok... ya da var 😏</p>
+        <button onclick="showFinal()">Aç ❤️</button>
+    </div>
+</div>
+
+<!-- 3. SAYFA -->
+<div id="page3" class="page hidden">
+
+    <div class="message">
+        Seni Çok Seviyorum ❤️<br>
+        Gizem Ablam<br>
+        İyi ki Varsın ✨
+    </div>
+
+    <div class="big-heart"></div>
+
+</div>
+
+<script>
+
+function nextPage(){
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+}
+
+function showFinal(){
+    document.getElementById("page2").classList.add("hidden");
+    document.getElementById("page3").classList.remove("hidden");
+}
+
+/* Kalpler */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(18+Math.random()*30)+"px";
+    heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,250);
+
+/* Parıltı */
+function createSpark(){
+    const spark=document.createElement("div");
+    spark.className="spark";
+    spark.innerHTML="✨";
+
+    spark.style.left=Math.random()*100+"vw";
+    spark.style.top=Math.random()*100+"vh";
+    spark.style.fontSize=(10+Math.random()*25)+"px";
+
+    document.body.appendChild(spark);
+    setTimeout(()=>spark.remove(),3000);
+}
+setInterval(createSpark,300);
+
+</script>
+
+</body>
+</html>
